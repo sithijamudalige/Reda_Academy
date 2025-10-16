@@ -100,3 +100,38 @@ class Course(db.Model):
             "full_price": self.full_price,
             "admission_fees": self.admission_fees,
         }
+    
+class Student(db.Model):
+    __tablename__ = "student"
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
+    username = db.Column(db.String(100), nullable=False)
+    course_id = db.Column(db.Integer, db.ForeignKey("course.id"), nullable=False)
+    batch = db.Column(db.String(100), default="No batch yet")
+
+    enrollment_date = db.Column(db.DateTime, default=datetime.utcnow)
+    admission_payment_date = db.Column(db.DateTime, default=datetime.utcnow)
+
+    installment_1_date = db.Column(db.String(100), default="empty now")
+    installment_2_date = db.Column(db.String(100), default="empty now")
+    installment_3_date = db.Column(db.String(100), default="empty now")
+    installment_4_date = db.Column(db.String(100), default="empty now")
+
+    course = db.relationship("Course", backref="students", lazy=True)
+    user = db.relationship("User", backref="student_profile", lazy=True)
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "user_id": self.user_id,
+            "username": self.username,
+            "course_id": self.course_id,
+            "batch": self.batch,
+            "enrollment_date": self.enrollment_date.strftime("%Y-%m-%d"),
+            "admission_payment_date": self.admission_payment_date.strftime("%Y-%m-%d"),
+            "installment_1_date": self.installment_1_date,
+            "installment_2_date": self.installment_2_date,
+            "installment_3_date": self.installment_3_date,
+            "installment_4_date": self.installment_4_date,
+        }

@@ -132,3 +132,4 @@ def delete_course(course_id):
 def get_cover(filename):
     """Serve uploaded course cover images safely"""
     return send_from_directory(UPLOAD_FOLDER, filename)
+

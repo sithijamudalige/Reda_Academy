@@ -11,4 +11,4 @@ class Config:
     MAIL_PORT = 587
     MAIL_USE_TLS = True
     MAIL_USERNAME = "sithijamudalige15@gmail.com"
-    MAIL_PASSWORD = "hiyiuajhqnrdpxnl"  # ⚠️ App Password, not real password
+    MAIL_PASSWORD = "ifnlybwwauyyhjdx"  # ⚠️ App Password, not real password

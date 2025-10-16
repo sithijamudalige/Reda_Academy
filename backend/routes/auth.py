@@ -221,3 +221,4 @@ def change_password():
     db.session.commit()
 
     return jsonify({"message": "Password changed successfully"}), 200
+# app password= "abxupretjnwbfrtb"
